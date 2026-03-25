@@ -1,0 +1,111 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>Shopping Cart</title>
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+<h1>Your Cart</h1>
+
+<ul id="cart-items"></ul>
+<h3 id="total-price"></h3>
+<a href="/checkout/">
+
+<button>Checkout</button>
+
+</a>
+
+<a href="/">⬅ Continue Shopping</a>
+
+
+<script>
+
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+let cartList = document.getElementById("cart-items");
+
+let total = 0;
+
+function displayCart(){
+
+cartList.innerHTML = "";
+total = 0;
+
+cart.forEach(function(item, index){
+
+let li = document.createElement("li");
+
+let name = document.createElement("span");
+name.textContent = item.name + " - ₹" + item.price + " ";
+
+let quantity = document.createElement("span");
+quantity.textContent = " Qty: " + item.quantity + " ";
+
+let plusBtn = document.createElement("button");
+plusBtn.textContent = "+";
+plusBtn.onclick = function(){
+increaseQty(index);
+};
+
+let minusBtn = document.createElement("button");
+minusBtn.textContent = "-";
+minusBtn.onclick = function(){
+decreaseQty(index);
+};
+
+let removeBtn = document.createElement("button");
+removeBtn.textContent = "Remove";
+removeBtn.onclick = function(){
+removeItem(index);
+};
+
+li.appendChild(name);
+li.appendChild(minusBtn);
+li.appendChild(quantity);
+li.appendChild(plusBtn);
+li.appendChild(removeBtn);
+
+cartList.appendChild(li);
+
+total += item.price * item.quantity;
+
+});
+
+document.getElementById("total-price").textContent = "Total: ₹" + total;
+
+}
+
+function increaseQty(index){
+cart[index].quantity += 1;
+updateCart();
+}
+
+function decreaseQty(index){
+if(cart[index].quantity > 1){
+cart[index].quantity -= 1;
+}
+updateCart();
+}
+
+function removeItem(index){
+cart.splice(index,1);
+updateCart();
+}
+
+function updateCart(){
+localStorage.setItem("cart", JSON.stringify(cart));
+displayCart();
+}
+
+displayCart();
+
+</script>
+
+</body>
+
+</html>

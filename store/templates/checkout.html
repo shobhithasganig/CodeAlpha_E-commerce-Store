@@ -1,0 +1,62 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>Checkout</title>
+
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+</head>
+
+<body>
+
+<h1>Checkout</h1>
+
+<ul id="checkout-items"></ul>
+
+<h3 id="checkout-total"></h3>
+
+<button onclick="placeOrder()">Place Order</button>
+
+<br><br>
+
+<a href="/cart/">⬅ Back to Cart</a>
+
+<script>
+
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+function placeOrder(){
+
+fetch("/save-order/", {
+
+method:"POST",
+
+headers:{
+"Content-Type":"application/json",
+"X-CSRFToken":"{{ csrf_token }}"
+},
+
+body:JSON.stringify(cart)
+
+})
+
+.then(response=>response.json())
+
+.then(data=>{
+
+localStorage.removeItem("cart");
+
+window.location.href="/success/";
+
+});
+
+}
+
+</script>
+
+</body>
+
+</html>

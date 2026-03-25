@@ -1,0 +1,117 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>SmartShop</title>
+
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+</head>
+
+<body>
+
+<h1>SmartShop</h1>
+
+<div class="top-bar">
+
+<a href="/register/">Register</a>
+
+<a href="/login/">Login</a>
+
+<a href="/logout/">Logout</a>
+
+<a href="/cart/">🛒 Cart</a>
+
+</div>
+
+<form method="GET" style="text-align:center;margin:20px;">
+
+<input type="text" name="search" placeholder="Search products">
+
+<select name="category">
+
+<option value="">All Categories</option>
+
+<option value="Electronics">Electronics</option>
+
+<option value="Footwear">Footwear</option>
+
+<option value="Clothing">Clothing</option>
+
+<option value="Accessories">Accessories</option>
+
+<option value="Home Decor">Home Decor</option>
+
+</select>
+
+<button type="submit">Search</button>
+
+</form>
+
+<div class="container">
+
+{% for product in products %}
+
+<div class="product">
+
+<img src="{{ product.image.url }}">
+
+<h3>{{ product.name }}</h3>
+
+<p>₹{{ product.price }}</p>
+
+<a href="/product/{{ product.id }}/">View</a>
+
+<br>
+
+<button onclick="addToCart('{{ product.name }}','{{ product.price }}')">
+
+Add to Cart
+
+</button>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+<script>
+
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+function addToCart(name, price){
+
+let existingProduct = cart.find(item => item.name === name);
+
+if(existingProduct){
+
+existingProduct.quantity += 1;
+
+}
+else{
+
+cart.push({
+
+name:name,
+price:parseFloat(price),
+quantity:1
+
+});
+
+}
+
+localStorage.setItem("cart", JSON.stringify(cart));
+
+alert(name + " added to cart");
+
+}
+
+</script>
+
+</body>
+
+</html>

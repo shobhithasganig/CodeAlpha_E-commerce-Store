@@ -1,0 +1,23 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>Product Details</title>
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+<h1>{{ product.name }}</h1>
+
+<p><strong>Price:</strong> ₹{{ product.price }}</p>
+
+<p>{{ product.description }}</p>
+
+<a href="/">⬅ Back to Store</a>
+
+</body>
+
+</html>
